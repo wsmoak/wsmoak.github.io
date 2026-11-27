@@ -26,7 +26,7 @@ My reference point was [Forgetful](https://github.com/ScottRBK/forgetful), which
 | Data | remote Postgres (Supabase) | local SQLite: `.repowise/wiki.db` in each repo |
 | Staying current | n/a | a git post-commit hook runs `repowise update` |
 
-So there's no service to keep alive and no database server. The `.repowise/` folder is gitignored and you can delete and rebuild it. If you do want it served like Forgetful, `repowise mcp --transport streamable-http` serves HTTP on port 7338, but stdio is the normal path. The dashboard (`repowise serve`, which needs Node 20+) is also something you start when you want to look, not a service.
+So there's no service to keep alive and no database server. Everything lives in the `.repowise/` folder, which you can delete and rebuild. Repowise doesn't add that folder to `.gitignore`, so tell git to ignore it yourself. If you do want it served like Forgetful, `repowise mcp --transport streamable-http` serves HTTP on port 7338, but stdio is the normal path. The dashboard (`repowise serve`, which needs Node 20+) is also something you start when you want to look, not a service.
 
 ## Turn off telemetry first
 
